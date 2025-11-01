@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenidad - Landing Page BEM</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Merriweather:wght@300;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="header__container">
+            <a href="#" class="header__logo">Serenidad</a>
+            
+            <nav class="menu">
+                <ul class="menu__list">
+                    <li class="menu__item menu__item--active">
+                        <a href="#hero" class="menu__link">Inicio</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#features" class="menu__link">Beneficios</a>
+                    </li>
+                    <li class="menu__item">
+                        <a href="#pricing" class="menu__link">Precios</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <a href="#contact" class="button button--secondary">Comenzar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="hero">
+            <div class="hero__overlay"></div> <div class="hero__content">
+                <h1 class="hero__title">Encuentra tu calma interior</h1>
+                <p class="hero__subtitle">Descubre la meditación guiada y reduce la ansiedad con nuestra app.</p>
+                <a href="#pricing" class="button button--primary button--large">Prueba 7 días gratis</a>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <h2 class="features__main-title">Duerme mejor, vive mejor</h2>
+            <div class="features__grid">
+                
+                <article class="feature-card">
+                    <span class="feature-card__icon">🌙</span>
+                    <h3 class="feature-card__title">Historias para Dormir</h3>
+                    <p class="feature-card__description">Relatos auditivos que te ayudarán a conciliar el sueño profundamente.</p>
+                </article>
+
+                <article class="feature-card feature-card--featured">
+                    <span class="feature-card__icon">🧘</span>
+                    <h3 class="feature-card__title">Meditación Guiada</h3>
+                    <p class="feature-card__description">Sesiones para manejar la ansiedad, el estrés y mejorar el enfoque.</p>
+                </article>
+
+                <article class="feature-card">
+                    <span class="feature-card__icon">🎶</span>
+                    <h3 class="feature-card__title">Sonidos Relajantes</h3>
+                    <p class="feature-card__description">Paisajes sonoros de la naturaleza para calmar tu mente.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="testimonials" id="testimonials">
+            <h2 class="testimonials__main-title">Lo que dicen nuestros usuarios</h2>
+            <div class="testimonials__grid">
+
+                <blockquote class="testimonial">
+                    <img class="testimonial__avatar" src="https://i.pravatar.cc/100?img=1" alt="Avatar de usuario">
+                    <p class="testimonial__comment">"Serenidad cambió mis mañanas. Comienzo el día con más energía y menos estrés."</p>
+                    <footer class="testimonial__footer">
+                        <span class="testimonial__name">Ana García</span>
+                        <span class="testimonial__role">Diseñadora Gráfica</span>
+                    </footer>
+                </blockquote>
+
+                <blockquote class="testimonial testimonial--dark">
+                    <img class="testimonial__avatar" src="https://i.pravatar.cc/100?img=7" alt="Avatar de usuario">
+                    <p class="testimonial__comment">"Las historias para dormir son increíbles. Mi insomnio ha mejorado notablemente."</p>
+                    <footer class="testimonial__footer">
+                        <span class="testimonial__name">Marcos R.</span>
+                        <span class="testimonial__role">Desarrollador</span>
+                    </footer>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="pricing" id="pricing">
+            <h2 class="pricing__main-title">Elige tu plan</h2>
+            <div class="pricing__grid">
+                
+                <div class="pricing-plan">
+                    <h3 class="pricing-plan__title">Mensual</h3>
+                    <div class="pricing-plan__price">$12.99<span>/mes</span></div>
+                    <ul class="pricing-plan__features">
+                        <li class="pricing-plan__item">Acceso a todas las meditaciones</li>
+                        <li class="pricing-plan__item">Nuevas sesiones cada semana</li>
+                        <li class="pricing-plan__item">Descarga para modo offline</li>
+                    </ul>
+                    <a href="#" class="button button--secondary">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-plan pricing-plan--featured">
+                    <span class="pricing-plan__badge">Recomendado</span>
+                    <h3 class="pricing-plan__title">Anual</h3>
+                    <div class="pricing-plan__price">$59.99<span>/año</span></div>
+                    <ul class="pricing-plan__features">
+                        <li class="pricing-plan__item">Acceso a todas las meditaciones</li>
+                        <li class="pricing-plan__item">Nuevas sesiones cada semana</li>
+                        <li class="pricing-plan__item">Descarga para modo offline</li>
+                        <li class="pricing-plan__item">Ahorra un 50%</li>
+                    </ul>
+                    <a href="#" class="button button--primary">Elegir Plan</a>
+                </div>
+
+                <div class="pricing-plan">
+                    <h3 class="pricing-plan__title">Familiar</h3>
+                    <div class="pricing-plan__price">$89.99<span>/año</span></div>
+                    <ul class="pricing-plan__features">
+                        <li class="pricing-plan__item">Todo lo del plan Anual</li>
+                        <li class="pricing-plan__item">Hasta 5 cuentas</li>
+                        <li class="pricing-plan__item">Contenido para niños</li>
+                    </ul>
+                    <a href="#" class="button button--secondary">Elegir Plan</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <form class="contact-form">
+                <h2 class="contact-form__title">¿Tienes preguntas? Contáctanos</h2>
+                
+                <div class="contact-form__field">
+                    <label for="name" class="contact-form__label">Nombre:</label>
+                    <input type="text" id="name" class="contact-form__input" placeholder="Tu nombre completo">
+                </div>
+                
+                <div class="contact-form__field contact-form__field--error">
+                    <label for="email" class="contact-form__label">Email:</label>
+                    <input type="email" id="email" class="contact-form__input" value="email-incorrecto@">
+                    <span class="contact-form__error-message">Por favor, introduce un email válido.</span>
+                </div>
+
+                <div class="contact-form__field contact-form__field--success">
+                    <label for="subject" class="contact-form__label">Asunto:</label>
+                    <input type="text" id="subject" class="contact-form__input" value="Soporte de la app">
+                </div>
+
+                <div class="contact-form__field">
+                    <label for="message" class="contact-form__label">Mensaje:</label>
+                    <textarea id="message" class="contact-form__textarea" rows="5" placeholder="Escribe tu mensaje..."></textarea>
+                </div>
+                
+                <button type="submit" class="contact-form__submit contact-form__submit--disabled" disabled>Enviar (Completar campos)</button>
+                <button type="submit" class="contact-form__submit">Enviar Mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__container">
+            
+            <div class="footer__column">
+                <h4 class="footer__title">Serenidad</h4>
+                <p class="footer__info">Calma tu mente, cambia tu vida.</p>
+                <p class="footer__info">info@serenidad.app</p>
+            </div>
+
+            <div class="footer__column">
+                <h4 class="footer__title">Navegación</h4>
+                <nav class="menu menu--vertical">
+                    <ul class="menu__list">
+                        <li class="menu__item"><a href="#hero" class="menu__link">Inicio</a></li>
+                        <li class="menu__item"><a href="#features" class="menu__link">Beneficios</a></li>
+                        <li class="menu__item"><a href="#pricing" class="menu__link">Precios</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer__column">
+                <h4 class="footer__title">Redes Sociales</h4>
+                <ul class="social-links">
+                    <li class="social-links__item">
+                        <a href="#" class="social-links__link">Instagram</a>
+                    </li>
+                    <li class="social-links__item">
+                        <a href="#" class="social-links__link">Twitter (X)</a>
+                    </li>
+                    <li class="social-links__item">
+                        <a href="#" class="social-links__link">Facebook</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <p class="footer__copyright">© 2025 Serenidad. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

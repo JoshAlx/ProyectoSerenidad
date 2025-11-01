@@ -1,0 +1,628 @@
+/* === CONFIGURACIÓN GLOBAL Y VARIABLES === */
+:root {
+    --color-primary: #3a5a40; /* Verde bosque */
+    --color-secondary: #a3b18a; /* Verde suave */
+    --color-dark: #344e41; /* Verde oscuro */
+    --color-light: #dad7cd; /* Crema */
+    --color-white: #ffffff;
+    --color-text: #333;
+    --color-error: #d90429;
+    --color-success: #008000;
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Lato', sans-serif;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+html {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+*, *:before, *:after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background-color: var(--color-white);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-dark);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+/* === BLOQUE REUTILIZABLE: button === */
+/* Estilos base del Ejemplo 1 [cite: 49] */
+.button {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Estado Interactivo  */
+.button:hover {
+    transform: translateY(-2px);
+}
+
+/* Modificador primario [cite: 50] */
+.button--primary {
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+.button--primary:hover {
+    background: #2e4733; /* Más oscuro */
+}
+
+/* Modificador secundario [cite: 50-51] */
+.button--secondary {
+    background: transparent;
+    color: var(--color-dark);
+    border: 2px solid var(--color-secondary);
+}
+.button--secondary:hover {
+    background: var(--color-secondary);
+    color: var(--color-white);
+}
+
+/* Modificador de tamaño [cite: 51] */
+.button--large {
+    padding: 15px 35px;
+    font-size: 18px;
+}
+
+/* === BLOQUE REUTILIZABLE: menu === */
+/* Estilos base del Ejemplo 3 [cite: 65-66] */
+.menu__list {
+    list-style: none;
+    display: flex;
+}
+
+.menu__item {
+    position: relative;
+    margin-left: 1.5rem;
+}
+
+.menu__link {
+    display: block;
+    padding: 5px 10px;
+    color: var(--color-dark);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s;
+}
+
+/* Estado Interactivo  */
+.menu__link:hover {
+    color: var(--color-primary);
+}
+
+/* Modificador de estado activo [cite: 67] */
+.menu__item--active .menu__link {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-primary);
+}
+
+/* Modificador de menú vertical (para Footer) [cite: 67] */
+.menu--vertical .menu__list {
+    flex-direction: column;
+}
+.menu--vertical .menu__item {
+    margin-left: 0;
+}
+.menu--vertical .menu__link {
+    padding: 5px 0;
+    color: var(--color-light); /* Color para el footer */
+}
+.menu--vertical .menu__link:hover {
+    color: var(--color-white);
+}
+.menu--vertical .menu__item--active .menu__link {
+    border-bottom: none;
+    font-weight: 700;
+}
+
+
+/* === 1. BLOQUE: header === */
+.header {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.header__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__logo {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    text-decoration: none;
+}
+
+/* === 2. BLOQUE: hero === */
+.hero {
+    height: 100vh;
+    min-height: 600px;
+    background-image: url('../img/pexels-nandhukumar-312839.jpg');
+    background-size: cover;
+    background-position: center;
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 2rem;
+}
+
+.hero__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4); /* Imagen de fondo [cite: 114] */
+}
+
+.hero__content {
+    position: relative; /* Para estar sobre el overlay */
+    z-index: 2;
+    max-width: 700px;
+}
+
+.hero__title {
+    font-size: 3.5rem;
+    color: var(--color-white);
+    margin-bottom: 1rem;
+}
+
+.hero__subtitle {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+}
+
+/* === 3. BLOQUE: features === */
+.features {
+    padding: 6rem 2rem;
+    background-color: #fdfdfd;
+}
+
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === BLOQUE: feature-card === */
+.feature-card {
+    background: var(--color-white);
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Estado Interactivo  */
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card__icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.feature-card__title {
+    font-size: 1.5rem;
+}
+
+.feature-card__description {
+    font-size: 1rem;
+    color: #555;
+}
+
+/* Modificador de tarjeta destacada [cite: 114] */
+.feature-card--featured {
+    border-color: var(--color-primary);
+    border-width: 2px;
+    transform: scale(1.05); /* Destacado visualmente */
+}
+
+/* === 4. BLOQUE: testimonials === */
+.testimonials {
+    padding: 6rem 2rem;
+    background-color: var(--color-light);
+}
+
+.testimonials__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* === BLOQUE: testimonial === */
+.testimonial {
+    background: var(--color-white);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.testimonial__avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+    object-fit: cover;
+}
+
+.testimonial__comment {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-style: italic;
+    font-weight: 300;
+    color: #444;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial__name {
+    display: block;
+    font-weight: 700;
+}
+
+.testimonial__role {
+    font-size: 0.9rem;
+    color: #777;
+}
+
+/* Modificador de variación de diseño [cite: 115] */
+.testimonial--dark {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+.testimonial--dark .testimonial__comment,
+.testimonial--dark .testimonial__name {
+    color: var(--color-white);
+}
+.testimonial--dark .testimonial__role {
+    color: var(--color-secondary);
+}
+
+/* === 5. BLOQUE: pricing === */
+.pricing {
+    padding: 6rem 2rem;
+    background-color: #fdfdfd;
+}
+
+.pricing__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center; /* Alinea tarjetas */
+}
+
+/* === BLOQUE: pricing-plan === */
+.pricing-plan {
+    background: var(--color-white);
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 2.5rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.pricing-plan:hover {
+    transform: translateY(-5px);
+}
+
+.pricing-plan__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.pricing-plan__price {
+    font-size: 2.75rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+    color: var(--color-dark);
+    margin: 1rem 0;
+}
+.pricing-plan__price span {
+    font-size: 1rem;
+    font-weight: 400;
+    font-family: var(--font-body);
+    color: #777;
+}
+
+.pricing-plan__features {
+    list-style: none;
+    margin: 2rem 0;
+}
+
+.pricing-plan__item {
+    margin-bottom: 0.75rem;
+    color: #555;
+}
+
+.pricing-plan__badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--color-secondary);
+    color: var(--color-dark);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+/* Modificador de plan destacado [cite: 115] */
+.pricing-plan--featured {
+    border-color: var(--color-primary);
+    border-width: 3px;
+    transform: scale(1.05); /* Más grande */
+    z-index: 5;
+}
+
+/* === 6. BLOQUE: contact === */
+.contact {
+    padding: 6rem 2rem;
+    background-color: var(--color-light);
+}
+
+/* === BLOQUE: contact-form === */
+/* Basado en Ejercicio 1 [cite: 74-78] */
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--color-white);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form__title {
+    text-align: center;
+    font-size: 2rem;
+}
+
+.contact-form__field {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form__label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.contact-form__input,
+.contact-form__textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    font-family: var(--font-body);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+/* Estado Interactivo :focus [cite: 115] */
+.contact-form__input:focus,
+.contact-form__textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 5px rgba(58, 90, 64, 0.3);
+}
+
+.contact-form__textarea {
+    resize: vertical;
+}
+
+.contact-form__error-message {
+    display: none; /* Oculto por defecto */
+    color: var(--color-error);
+    font-size: 0.9rem;
+    margin-top: 0.25rem;
+}
+
+/* Modificador de campo con error [cite: 115] */
+.contact-form__field--error .contact-form__input,
+.contact-form__field--error .contact-form__textarea {
+    border-color: var(--color-error);
+}
+.contact-form__field--error .contact-form__error-message {
+    display: block; /* Visible en error [cite: 78] */
+}
+
+/* Modificador de campo con éxito [cite: 115] */
+.contact-form__field--success .contact-form__input {
+    border-color: var(--color-success);
+}
+
+.contact-form__submit {
+    /* Reutiliza el estilo del bloque 'button' */
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    background: var(--color-primary);
+    color: var(--color-white);
+    transition: background-color 0.3s;
+}
+
+.contact-form__submit:hover {
+    background: #2e4733;
+}
+
+/* Modificador de estado deshabilitado [cite: 78] */
+.contact-form__submit--disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+/* Ocultar el botón deshabilitado si el habilitado está presente */
+/* (Esto es lógica de JS, pero para el ejemplo visual ocultamos uno) */
+.contact-form__submit--disabled {
+    display: none;
+}
+
+
+/* === 7. BLOQUE: footer === */
+.footer {
+    background: var(--color-dark);
+    color: var(--color-light);
+    padding: 4rem 2rem 2rem;
+}
+
+.footer__container {
+    max-width: 1200px;
+    margin: 0 auto 3rem;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Para responsive */
+    gap: 2rem;
+}
+
+.footer__column {
+    flex-basis: 300px; /* Base para flexbox */
+}
+
+.footer__title {
+    color: var(--color-white);
+    font-size: 1.25rem;
+}
+
+.footer__info {
+    margin-bottom: 0.5rem;
+}
+
+.footer__copyright {
+    text-align: center;
+    border-top: 1px solid #555;
+    padding-top: 2rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+/* === BLOQUE: social-links (para Footer) === */
+.social-links {
+    list-style: none;
+}
+
+.social-links__item {
+    margin-bottom: 0.5rem;
+}
+
+.social-links__link {
+    color: var(--color-light);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-links__link:hover {
+    color: var(--color-white);
+}
+
+/* === 8. RESPONSIVE DESIGN  === */
+@media (max-width: 992px) {
+    .features__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .pricing__grid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+
+    .pricing-plan--featured {
+        transform: scale(1.02); /* Menos zoom en tablet */
+    }
+
+    .testimonials__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2rem;
+    }
+
+    .header__container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .hero {
+        text-align: left;
+    }
+
+    .hero__title {
+        font-size: 2.75rem;
+    }
+
+    .hero__subtitle {
+        font-size: 1.25rem;
+    }
+
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .feature-card--featured {
+        transform: scale(1); /* Sin zoom en móvil */
+    }
+
+    .footer__container {
+        flex-direction: column;
+    }
+}
